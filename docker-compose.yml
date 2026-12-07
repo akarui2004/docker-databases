@@ -15,10 +15,11 @@ services:
     environment:
       - POSTGRES_USER=${POSTGRES_USERNAME}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - PGDATA=/var/lib/postgresql/${POSTGRES_VERSION:-17-alpine}
     volumes:
-      - ./volumes/postgres:/var/lib/postgresql/data
-      - ./postgres/docker-entrypoint-initdb:/docker-entrypoint-initdb.d/
-      - ./postgres/postgres.conf:/data/postgres/postgresql.conf
+      - ./volumes/postgres:/var/lib/postgresql
+      # - ./postgres/docker-entrypoint-initdb:/docker-entrypoint-initdb.d/
+      # - ./postgres/postgres.conf:/data/postgres/postgresql.conf
     ports:
       - "${POSTGRES_PORT}:5432"
     healthcheck:
